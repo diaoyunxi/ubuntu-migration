@@ -232,7 +232,11 @@ if [ -z "$chosen" ]; then
         lg_warn "无终端交互；默认选择第一个盘。"
         idx=1
     fi
-    if [ -z "${WINDOWS_DRIVES[$((idx-1))]:-}" ]; then
+    # 只接受 1..N 的十进制编号。数组下标用 $((idx-1)) 计算：
+    #   - 非数字会被算术展开当成变量名，set -u 下直接报 unbound variable 终止；
+    #   - 0 会得到 -1，bash 负索引静默选中最后一个盘；
+    #   - 越界编号即使有 :- 兜底，也应明确拒绝而不是换个盘继续。
+    if ! [[ "$idx" =~ ^[1-9][0-9]*$ ]] || [ "$idx" -gt "${#WINDOWS_DRIVES[@]}" ]; then
         lg_err "选择无效。"
         exit 1
     fi

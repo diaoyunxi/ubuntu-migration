@@ -13,7 +13,7 @@
 cd "$(dirname "$0")/.."
 
 status=0
-for t in tests/test_cmd_syntax.sh tests/test_bash_syntax.sh; do
+for t in tests/test_cmd_syntax.sh tests/test_bash_syntax.sh tests/test_select_index.sh; do
     echo "=== 正在运行 $t ==="
     if bash "$t"; then
         echo "--- $t 通过"

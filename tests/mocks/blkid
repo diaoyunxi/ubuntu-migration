@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# 测试桩：返回两块候选盘，文件系统类型固定 ntfs
+case "$*" in
+  *"-t TYPE=ntfs"*) echo /dev/sda1 ;;
+  *"-t TYPE=exfat"*) echo /dev/sdb1 ;;
+  *"-s TYPE -o value"*) echo ntfs ;;
+  *) exit 0 ;;
+esac

@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# 测试桩：假装以 root 运行
+if [ "${1:-}" = "-un" ]; then echo root; else echo 0; fi
